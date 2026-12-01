@@ -1,0 +1,233 @@
+/* Fresh Up — épuré : beaucoup de blanc, bleu marine en touches, cyan en accent. Titres en Anton. */
+:root {
+    --cyan: #00AEEF;
+    --cyan-doux: #E6F6FD;
+    --marine: #0A1F44;
+    --texte: #22304A;
+    --gris: #5D6B82;
+    --ligne: #E3EAF2;
+    --fond: #FFFFFF;
+    --fond-doux: #F4F8FB;
+    --rayon: 18px;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+    font-family: "Poppins", system-ui, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+h1, h2, .eyebrow, .btn, .choix-nom, .pill, .estim-total strong, .barre-mobile strong, .prestation-prix, .aa-label {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: 12px 24px; border-radius: 999px; border: 2px solid var(--marine);
+    background: var(--marine); color: #fff; font-size: 18px; text-decoration: none; cursor: pointer;
+    transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); background: #13306A; }
+.btn-ligne { background: #fff; color: var(--marine); }
+.btn-ligne:hover { background: var(--fond-doux); }
+.btn-small { min-height: 40px; padding: 6px 18px; font-size: 16px; }
+.btn-block { display: flex; width: 100%; margin-top: 10px; }
+
+/* ---------- Barre du haut ---------- */
+.navbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px max(5vw, 16px);
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--ligne);
+}
+.logo img { height: 40px; width: auto; }
+.nav-tel { font-weight: 600; color: var(--marine); text-decoration: none; white-space: nowrap; }
+.nav-tel:hover, .retour:hover { color: var(--cyan); }
+.retour { text-decoration: none; font-weight: 500; color: var(--gris); white-space: nowrap; }
+.page-service .navbar .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* ---------- Accueil ---------- */
+.accueil {
+    max-width: 1180px; margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px) max(5vw, 16px) 32px;
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-areas: "texte visuel" "choix visuel";
+    column-gap: 48px; row-gap: 28px; align-items: center;
+}
+.accueil-texte { grid-area: texte; align-self: end; }
+.avant-apres { grid-area: visuel; }
+.choix { grid-area: choix; align-self: start; }
+
+.eyebrow { color: var(--cyan); font-size: 15px; letter-spacing: .12em; margin-bottom: 8px; }
+.accueil h1 { color: var(--marine); font-size: clamp(40px, 4.6vw, 60px); line-height: 1.02; text-wrap: balance; }
+.accueil h1 span { color: var(--cyan); }
+.lead { color: var(--gris); font-size: 17px; margin-top: 14px; max-width: 440px; }
+
+/* L'avant / après : séparation en biais qu'on fait glisser */
+.avant-apres {
+    position: relative; aspect-ratio: 1000 / 640; border-radius: 28px; overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 95%, rgba(0, 174, 239, .18), transparent 60%),
+        linear-gradient(160deg, var(--cyan-doux), #fff 70%);
+    border: 1px solid var(--ligne);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate;
+}
+.aa-couche { position: absolute; inset: 14% 3% 5%; }
+.aa-couche::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -2%; height: 7%; border-radius: 50%; background: rgba(10, 31, 68, .14); filter: blur(6px); z-index: -1; }
+.aa-couche img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; pointer-events: none; }
+.aa-label {
+    position: absolute; top: 16px; padding: 4px 14px; border-radius: 999px; font-size: 15px; z-index: 2;
+    background: #fff; color: var(--gris); box-shadow: 0 4px 14px rgba(10, 31, 68, .08);
+}
+.aa-label-avant { left: 16px; }
+.aa-label-apres { right: 16px; background: var(--cyan); color: #fff; }
+.aa-ligne {
+    position: absolute; top: -10%; bottom: -10%; width: 4px; margin-left: -2px; z-index: 3;
+    background: #fff; transform: rotate(9deg); box-shadow: 0 0 12px rgba(10, 31, 68, .25);
+}
+.aa-poignee {
+    position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px;
+    border-radius: 50%; border: 3px solid #fff; background: var(--cyan); color: #fff;
+    display: grid; place-items: center; cursor: grab; transform: rotate(-9deg);
+    box-shadow: 0 6px 18px rgba(10, 31, 68, .25);
+}
+.aa-poignee:focus-visible { outline: 3px solid var(--marine); outline-offset: 3px; }
+
+.choix-titre { font-weight: 600; color: var(--marine); margin-bottom: 10px; }
+.choix-boutons { display: grid; gap: 10px; }
+.choix-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 20px; border-radius: 16px; text-decoration: none;
+    background: var(--marine); color: #fff; transition: transform .15s, background .15s;
+}
+.choix-btn:hover { transform: translateX(4px); background: #13306A; }
+.choix-btn::after { content: "→"; color: var(--cyan); font-size: 22px; font-weight: 600; }
+.choix-nom { font-size: 22px; flex: 1; }
+.choix-prix { font-size: 14px; color: #BFD3EE; white-space: nowrap; }
+.choix-info { font-size: 13px; color: var(--gris); margin-top: 12px; }
+
+/* ---------- Page tarifs ---------- */
+.service { max-width: 1120px; margin: 0 auto; padding: 24px max(5vw, 16px) 40px; }
+.pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+    flex: none; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-size: 16px;
+    border: 2px solid var(--ligne); color: var(--marine); background: #fff;
+}
+.pill.actif { background: var(--marine); border-color: var(--marine); color: #fff; }
+
+.service-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; margin-top: 22px; }
+.service-entete { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; }
+.service-entete img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; }
+.service-entete h1 { color: var(--marine); font-size: clamp(32px, 4vw, 44px); line-height: 1.05; }
+.service-entete p { color: var(--gris); font-size: 15px; margin-top: 6px; }
+.consigne { font-size: 14px; color: var(--gris); margin: 22px 0 6px; }
+
+.prestations { list-style: none; padding: 0; }
+.prestation {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center;
+    padding: 12px 14px; border-bottom: 1px solid var(--ligne); border-radius: 12px;
+    transition: background .2s;
+}
+.prestation.choisi { background: var(--cyan-doux); border-bottom-color: transparent; }
+.prestation-nom { font-weight: 500; color: var(--marine); }
+.prestation-prix { font-size: 22px; color: var(--marine); white-space: nowrap; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button {
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; line-height: 1;
+    border: 2px solid var(--ligne); background: #fff; color: var(--marine);
+}
+.stepper button[data-plus] { background: var(--cyan); border-color: var(--cyan); color: #fff; }
+.stepper button:hover { border-color: var(--cyan); }
+.stepper span { min-width: 20px; text-align: center; font-weight: 600; color: var(--marine); }
+.m2 { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--gris); }
+.m2 input { width: 80px; }
+
+/* ---------- Carte estimation et réservation ---------- */
+.carte {
+    position: sticky; top: 84px;
+    background: #fff; border: 1px solid var(--ligne); border-radius: var(--rayon);
+    padding: 22px; box-shadow: 0 18px 40px rgba(10, 31, 68, .08);
+}
+.carte h2 { color: var(--marine); font-size: 24px; margin-bottom: 10px; }
+.estim-lignes { list-style: none; padding: 0; margin-bottom: 14px; font-size: 14px; }
+.estim-lignes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--ligne); }
+.estim-lignes li span:last-child { white-space: nowrap; font-weight: 600; color: var(--marine); }
+.estim-vide { color: var(--gris); border: 0 !important; }
+.estim-total {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--fond-doux);
+}
+.estim-total span { font-size: 14px; color: var(--gris); }
+.estim-total strong { font-size: 32px; color: var(--cyan); white-space: nowrap; }
+.estim-note { font-size: 12px; color: var(--gris); margin-top: 8px; }
+.form-rdv { display: grid; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--ligne); }
+.form-rdv .btn-block { margin-top: 0; }
+.form-erreur { color: #C62828; font-size: 14px; }
+.form-erreur:empty { display: none; }
+.secours { font-size: 13px; color: var(--marine); background: var(--cyan-doux); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+.secours a { font-weight: 600; white-space: nowrap; }
+.estim-paiement { font-size: 13px; color: var(--gris); text-align: center; margin-top: 14px; }
+
+input, select, textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--marine);
+    background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; min-height: 44px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: transparent; }
+.champ { display: flex; flex-direction: column; gap: 5px; }
+.champ span { font-size: 13px; color: var(--gris); }
+
+/* ---------- Pied de page et barre mobile ---------- */
+.footer { text-align: center; padding: 22px 16px 28px; font-size: 14px; color: var(--gris); border-top: 1px solid var(--ligne); }
+.footer a { color: var(--marine); text-decoration: none; font-weight: 500; }
+.footer a:hover { color: var(--cyan); }
+.barre-mobile { display: none; }
+
+/* ---------- Tablette et mobile ---------- */
+@media (max-width: 860px) {
+    .accueil { grid-template-columns: minmax(0, 1fr); grid-template-areas: "texte" "visuel" "choix"; row-gap: 20px; }
+    .service-grid { grid-template-columns: minmax(0, 1fr); }
+    .carte { position: static; }
+}
+@media (max-width: 600px) {
+    .logo img { height: 32px; }
+    .page-service .navbar .logo { position: static; transform: none; }
+    .page-service .nav-tel { display: none; }
+    .avant-apres { border-radius: 20px; aspect-ratio: 1000 / 680; }
+    .aa-poignee { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+    .service-entete { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+    .service-entete img { width: 84px; height: 84px; }
+    .prestation { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 6px; }
+    .prestation-nom { grid-column: 1 / -1; }
+    .page-service .footer { padding-bottom: 96px; }
+    .barre-mobile {
+        position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 8px 8px 8px 18px; border-radius: 999px;
+        background: var(--marine); color: #fff; box-shadow: 0 10px 30px rgba(10, 31, 68, .35);
+        transform: translateY(150%); transition: transform .3s;
+    }
+    .barre-mobile.visible { transform: none; }
+    .barre-mobile.visible.masquee { transform: translateY(150%); }
+    .barre-mobile span { display: block; font-size: 11px; color: #BFD3EE; }
+    .barre-mobile strong { font-size: 22px; color: var(--cyan); }
+    .barre-mobile .btn { background: var(--cyan); border-color: var(--cyan); color: var(--marine); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .choix-btn { transition: none; }
+}
