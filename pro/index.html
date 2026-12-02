@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Espace pro — L'Instant Réel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="../style.css" rel="stylesheet">
+    <link href="../docs.css" rel="stylesheet">
+    <link href="pro.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar no-print">
+        <a href="../index.html" class="logo"><span data-site-nom>L'Instant Réel</span> · Pro</a>
+        <nav class="onglets">
+            <a href="#bord">Tableau de bord</a>
+            <a href="#devis">Devis</a>
+            <a href="#depenses">Dépenses</a>
+            <a href="#equipe">Recrutement</a>
+            <a href="#contenu">Contenu Insta</a>
+            <a href="#sauvegarde">Sauvegarde</a>
+        </nav>
+    </header>
+
+    <main class="pro">
+        <!-- TABLEAU DE BORD -->
+        <section id="bord" class="onglet">
+            <h1 class="page-title">Tableau de bord
+                <span class="choix-annee"><button class="filtre" onclick="changerAnnee(-1)">‹</button> <span id="annee"></span> <button class="filtre" onclick="changerAnnee(1)">›</button></span></h1>
+            <div class="kpis" id="kpis"></div>
+            <div class="deux-col">
+                <div class="card"><h3>Prochains mariages</h3><div id="prochains"></div></div>
+                <div class="card"><h3>À faire</h3><div id="a-faire"></div></div>
+            </div>
+            <div class="card"><h3>Chiffre d'affaires signé et dépenses par mois</h3><div id="graph-mois"></div></div>
+            <p class="alerte" id="alerte-config" hidden></p>
+        </section>
+
+        <!-- DEVIS -->
+        <section id="devis" class="onglet">
+            <h1 class="page-title">Devis</h1>
+            <form id="form-devis" class="card form grille-form">
+                <h3 class="plein" id="titre-form-devis">Nouveau devis</h3>
+                <input type="hidden" name="id">
+                <label>Mariés<input name="clients" required placeholder="Marie & Jean Dupont"></label>
+                <label>E-mail<input name="email" type="email"></label>
+                <label>Téléphone (WhatsApp)<input name="tel" placeholder="0696 12 34 56"></label>
+                <label>Date du mariage<input name="dateMariage" type="date" required></label>
+                <label>Lieu<input name="lieu" placeholder="Domaine…, Les Trois-Îlets"></label>
+                <label>Collection<select name="formule" id="d-formule"></select></label>
+                <label>Heures supplémentaires<input name="heuresSup" type="number" min="0" step="0.5" value="0"></label>
+                <label>Déplacement (€)<input name="deplacement" type="number" min="0" value="0"></label>
+                <label>Remise (€)<input name="remise" type="number" min="0" value="0"></label>
+                <label>Acompte (%)<input name="acompte" type="number" min="0" max="100" id="d-acompte"></label>
+                <label>Option libre<input name="extraLibelle" placeholder="Ex : Réel supplémentaire"></label>
+                <label>Prix option (€)<input name="extraPu" type="number" min="0" value="0"></label>
+                <label class="case plein"><input type="checkbox" name="assistant"> Avec assistant(e) ce jour-là (pour calculer ta marge)</label>
+                <label class="plein">Note sur le devis<textarea name="notes" rows="2" placeholder="Visible par les mariés"></textarea></label>
+                <p class="plein total-live" id="total-live"></p>
+                <div class="plein actions">
+                    <button class="btn btn-gold" type="submit">Enregistrer le devis</button>
+                    <button class="btn btn-outline" type="reset" id="btn-annuler">Annuler</button>
+                </div>
+            </form>
+
+            <div class="filtres" id="filtres-devis"></div>
+            <div id="liste-devis"></div>
+        </section>
+
+        <!-- DÉPENSES -->
+        <section id="depenses" class="onglet">
+            <h1 class="page-title">Dépenses</h1>
+            <form id="form-depense" class="card form grille-form">
+                <h3 class="plein">Ajouter une dépense</h3>
+                <input type="hidden" name="id">
+                <label>Date<input name="date" type="date" required></label>
+                <label>Montant (€)<input name="montant" type="number" min="0" step="0.01" required></label>
+                <label>Catégorie<select name="categorie" id="dep-categorie"></select></label>
+                <label>Libellé<input name="libelle" required placeholder="Ex : micro-cravate, assistante mariage Dupont…"></label>
+                <label>Mariage lié (facultatif)<select name="devisId" id="dep-mariage"></select></label>
+                <label class="case"><input type="checkbox" name="recurrente"> Tous les mois (abonnement)</label>
+                <div class="plein actions"><button class="btn btn-gold" type="submit">Ajouter</button></div>
+            </form>
+            <div class="deux-col">
+                <div class="card"><h3>Par catégorie</h3><div id="dep-categories"></div></div>
+                <div class="card"><h3>Résultat estimé</h3><div id="dep-resultat"></div></div>
+            </div>
+            <div class="card"><h3>Toutes les dépenses</h3><div id="liste-depenses"></div></div>
+        </section>
+
+        <!-- RECRUTEMENT -->
+        <section id="equipe" class="onglet">
+            <h1 class="page-title">Recrutement</h1>
+            <p class="section-sub">Combien te coûte un(e) assistant(e) ou un(e) 2<sup>e</sup> créateur(trice), et ce qu'il te reste par mariage.</p>
+            <form id="form-simu" class="card form grille-form">
+                <label>Tarif de l'assistant(e) (€ / h)<input name="tarif" type="number" min="0" value="20"></label>
+                <label>Frais de route par mariage (€)<input name="route" type="number" min="0" value="15"></label>
+                <label>Cotisations URSSAF (% du CA)<input name="urssaf" type="number" min="0" step="0.1" value="24.6"></label>
+                <label>Autres frais par mariage (€)<input name="frais" type="number" min="0" value="10"></label>
+            </form>
+            <div id="simu"></div>
+
+            <div class="card">
+                <h3>Ton équipe</h3>
+                <form id="form-membre" class="form grille-form">
+                    <input type="hidden" name="id">
+                    <label>Nom<input name="nom" required></label>
+                    <label>Rôle<select name="role"><option>Assistant(e) vidéo</option><option>2e créatrice / créateur</option><option>Monteur(se)</option><option>Autre</option></select></label>
+                    <label>Tarif (€ / h)<input name="tarif" type="number" min="0"></label>
+                    <label>Contact<input name="contact"></label>
+                    <label>Statut<select name="statut"><option>À contacter</option><option>Essai</option><option>Dans l'équipe</option><option>Pas retenu(e)</option></select></label>
+                    <div class="actions"><button class="btn btn-gold" type="submit">Ajouter</button></div>
+                </form>
+                <div id="liste-equipe"></div>
+            </div>
+        </section>
+
+        <!-- CONTENU INSTA -->
+        <section id="contenu" class="onglet">
+            <h1 class="page-title">Contenu Instagram</h1>
+            <p class="section-sub">Chaque mariage accepté génère automatiquement son plan de publications. Objectif : publier régulièrement pour attirer plus de mariés.</p>
+            <div class="kpis" id="kpis-contenu"></div>
+            <form id="form-post" class="card form grille-form">
+                <h3 class="plein">Ajouter une idée / un post</h3>
+                <label>Date de publication<input name="date" type="date" required></label>
+                <label>Format<select name="format"><option>Reel</option><option>Carrousel</option><option>Story</option><option>TikTok</option></select></label>
+                <label class="plein">Idée<input name="titre" required placeholder="Ex : POV tu es la mariée et ta créatrice de contenu…"></label>
+                <div class="plein actions"><button class="btn btn-gold" type="submit">Ajouter</button></div>
+            </form>
+            <div class="filtres" id="filtres-posts"></div>
+            <div id="liste-posts"></div>
+            <div class="card">
+                <h3>Banque d'idées (clique pour ajouter au planning)</h3>
+                <div id="idees" class="idees"></div>
+            </div>
+        </section>
+
+        <!-- SAUVEGARDE -->
+        <section id="sauvegarde" class="onglet">
+            <h1 class="page-title">Sauvegarde</h1>
+            <div class="card">
+                <p>Tes données sont enregistrées <strong>uniquement dans ce navigateur</strong> (elles ne sont pas en ligne).
+                Télécharge une sauvegarde régulièrement, et importe-la pour retrouver tes données sur un autre appareil.</p>
+                <div class="actions">
+                    <button class="btn btn-gold" id="btn-export">Télécharger une sauvegarde</button>
+                    <label class="btn btn-outline">Importer une sauvegarde<input type="file" id="fichier-import" accept=".json" hidden></label>
+                </div>
+                <p class="form-note" id="derniere-sauvegarde"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Aperçu devis / contrat pour impression -->
+    <div id="apercu" class="apercu" hidden>
+        <div class="apercu-barre no-print">
+            <button class="btn btn-gold" onclick="print()">Imprimer / PDF</button>
+            <button class="btn btn-outline" id="btn-fermer-apercu">Fermer</button>
+        </div>
+        <div id="apercu-contenu" class="narrow-doc"></div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script src="../site.js"></script>
+    <script src="../devis-commun.js"></script>
+    <script src="pro.js"></script>
+</body>
+</html>

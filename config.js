@@ -84,3 +84,22 @@ const FORMULES = [
         ],
     },
 ];
+
+/* =========================================================
+   ESPACE PRO — infos qui apparaissent sur tes devis et contrats.
+   Complète les champs vides avant d'envoyer ton premier devis.
+   ========================================================= */
+const ENTREPRISE = {
+    nomLegal: "",                 // ton nom et prénom (ou nom de ta société)
+    statut: "Micro-entreprise",
+    siret: "",                    // ex : "123 456 789 00012"
+    adresse: "Martinique",
+    telephone: "",
+    mentionTva: "TVA non applicable, art. 293 B du CGI",
+    acomptePourcent: 30,          // acompte demandé à la signature pour bloquer la date
+    soldeAvant: "le jour du mariage",
+    validiteJours: 30,            // durée de validité d'un devis
+    prixHeureSup: 60,
+    iban: "",                     // pour le paiement de l'acompte par virement
+    tribunal: "Fort-de-France",
+};

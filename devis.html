@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Votre devis — L'Instant Réel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="docs.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar no-print">
+        <a href="index.html" class="logo" data-site-nom>L'Instant Réel</a>
+        <nav><a href="index.html#formules">Tarifs</a></nav>
+    </header>
+
+    <main class="section narrow-doc">
+        <div id="erreur" class="card" hidden>
+            <h3>Ce lien de devis n'est pas valide</h3>
+            <p>Vérifiez que vous avez bien copié le lien en entier, ou contactez-moi.</p>
+        </div>
+
+        <!-- Étape 1 : le devis -->
+        <section id="etape-devis" hidden>
+            <p class="eyebrow center no-print">Votre devis</p>
+            <div id="devis"></div>
+            <div class="cta-actions no-print">
+                <button class="btn btn-gold btn-lg" id="btn-accepter">J'accepte le devis</button>
+                <button class="btn btn-outline" onclick="print()">Télécharger (PDF)</button>
+            </div>
+        </section>
+
+        <!-- Étape 2 : le contrat à signer -->
+        <section id="etape-contrat" hidden>
+            <p class="eyebrow center no-print">Dernière étape : votre contrat</p>
+            <p class="section-sub no-print">Merci&nbsp;! Pour réserver votre date, relisez et signez le contrat ci-dessous.</p>
+            <div id="contrat"></div>
+
+            <form id="form-signature" class="card form no-print">
+                <h3>Signature</h3>
+                <label>Vos noms (les deux mariés)
+                    <input name="nom" required placeholder="Ex : Marie Dupont et Jean Martin">
+                </label>
+                <label>Publication de vos vidéos sur mes réseaux (article 8)
+                    <select name="diffusion">
+                        <option value="oui">Oui, avec plaisir</option>
+                        <option value="flou">Oui, sans montrer les enfants invités</option>
+                        <option value="non">Non, je préfère que rien ne soit publié</option>
+                    </select>
+                </label>
+                <label>Signez avec le doigt ou la souris
+                    <canvas id="pad" class="pad" width="600" height="180"></canvas>
+                </label>
+                <button type="button" class="btn btn-outline" id="btn-effacer">Effacer la signature</button>
+                <label class="case"><input type="checkbox" name="lu" required> J'ai lu le contrat et je l'accepte (« bon pour accord »).</label>
+                <button type="submit" class="btn btn-gold btn-lg">Signer le contrat</button>
+            </form>
+        </section>
+
+        <!-- Étape 3 : confirmation -->
+        <section id="etape-fin" hidden>
+            <div class="card confirmation no-print">
+                <h3>Contrat signé ✨</h3>
+                <p>Dernières actions pour bloquer votre date&nbsp;:</p>
+                <ol>
+                    <li><strong>Téléchargez votre contrat signé</strong> (bouton ci-dessous → « Enregistrer en PDF »).</li>
+                    <li><strong>Envoyez-le moi</strong> par e-mail ou WhatsApp (joignez le PDF).</li>
+                    <li><strong>Réglez l'acompte</strong> de <span id="fin-acompte"></span><span id="fin-iban"></span>.</li>
+                </ol>
+                <div class="cta-actions" id="fin-actions">
+                    <button class="btn btn-gold" onclick="print()">1. Télécharger le contrat (PDF)</button>
+                </div>
+            </div>
+            <div id="contrat-signe"></div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="site.js"></script>
+    <script src="devis-commun.js"></script>
+    <script>
+        initCommun();
+        let devis;
+        try {
+            devis = decoderDevis(new URLSearchParams(location.search).get("d") || "");
+            if (!devis.numero) throw new Error();
+        } catch (e) {
+            document.getElementById("erreur").hidden = false;
+        }
+
+        const cle = devis && "signature-" + devis.numero;
+        const montrer = (id) => ["etape-devis", "etape-contrat", "etape-fin"].forEach((x) => (document.getElementById(x).hidden = x !== id));
+
+        function terminer(sig) {
+            montrer("etape-fin");
+            document.getElementById("contrat-signe").innerHTML = htmlDevis(devis) + htmlContrat(devis, sig);
+            document.getElementById("fin-acompte").textContent = euros(acompteDevis(devis));
+            if (ENTREPRISE.iban) document.getElementById("fin-iban").textContent = ` par virement (IBAN ${ENTREPRISE.iban})`;
+            const texte = `Bonjour, nous avons signé le contrat ${devis.numero} (${sig.nom}, mariage du ${dateFr(devis.dateMariage)}). ` +
+                `Total ${euros(totalDevis(devis))}, acompte ${euros(acompteDevis(devis))}. Publication sur les réseaux : ${sig.diffusion}. ` +
+                `Le contrat signé est en pièce jointe.`;
+            const actions = document.getElementById("fin-actions");
+            if (SITE.email) actions.insertAdjacentHTML("beforeend",
+                `<a class="btn btn-outline" href="mailto:${SITE.email}?subject=${encodeURIComponent("Contrat signé — " + devis.numero)}&body=${encodeURIComponent(texte)}">2. M'envoyer le contrat par e-mail</a>`);
+            if (SITE.whatsapp) actions.insertAdjacentHTML("beforeend",
+                `<a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texte)}">2. Prévenir par WhatsApp</a>`);
+        }
+
+        if (devis) {
+            document.getElementById("devis").innerHTML = htmlDevis(devis);
+            const dejaSigne = localStorage.getItem(cle);
+            if (dejaSigne) terminer(JSON.parse(dejaSigne));
+            else montrer("etape-devis");
+
+            document.getElementById("btn-accepter").onclick = () => {
+                montrer("etape-contrat");
+                document.getElementById("contrat").innerHTML = htmlContrat(devis);
+                window.scrollTo(0, 0);
+            };
+
+            // Zone de signature
+            const pad = document.getElementById("pad");
+            const ctx = pad.getContext("2d");
+            ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#4a3438";
+            let dessine = false, aSigne = false;
+            const pos = (e) => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+            pad.addEventListener("pointerdown", (e) => { dessine = true; aSigne = true; ctx.beginPath(); ctx.moveTo(...pos(e)); pad.setPointerCapture(e.pointerId); });
+            pad.addEventListener("pointermove", (e) => { if (dessine) { ctx.lineTo(...pos(e)); ctx.stroke(); } });
+            pad.addEventListener("pointerup", () => (dessine = false));
+            document.getElementById("btn-effacer").onclick = () => { ctx.clearRect(0, 0, pad.width, pad.height); aSigne = false; };
+
+            document.getElementById("form-signature").onsubmit = (e) => {
+                e.preventDefault();
+                if (!aSigne) { alert("Merci de signer dans le cadre."); return; }
+                const fd = new FormData(e.target);
+                const sig = { nom: fd.get("nom"), diffusion: fd.get("diffusion"), date: new Date().toISOString(), image: pad.toDataURL("image/png") };
+                localStorage.setItem(cle, JSON.stringify(sig));
+                terminer(sig);
+                window.scrollTo(0, 0);
+            };
+        }
+    </script>
+</body>
+</html>
