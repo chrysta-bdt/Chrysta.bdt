@@ -18,13 +18,12 @@
     document.title = `${SALON.nom} — Tresses à ${SALON.ville} · Réservation en ligne`;
     $$("[data-nom]").forEach(e => e.textContent = SALON.nom);
     $$("[data-logo]").forEach(e => e.textContent = SALON.logo || SALON.nom);
+    $$("[data-prenom]").forEach(e => e.textContent = SALON.prenom || "");
     $$("[data-signature]").forEach(e => e.textContent = SALON.signature || "");
     $$("[data-annonce]").forEach(e => { e.textContent = SALON.annonce || ""; e.hidden = !SALON.annonce; });
     if (SALON.annonce) document.body.classList.add("avec-annonce");
     const ann = $("#anneau-texte");
     if (ann) ann.textContent = `${SALON.nom} · ${SALON.ville} · Martinique · `.toUpperCase();
-    const nbStyles = $("#nb-styles");
-    if (nbStyles) nbStyles.dataset.compte = PRESTATIONS.length;
     const insta = $("#lien-insta");
     if (insta) { if (SALON.instagram) insta.href = SALON.instagram; else insta.hidden = true; }
     $$("[data-slogan]").forEach(e => e.textContent = SALON.slogan);
@@ -35,14 +34,13 @@
     $("#lien-carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.adresseCarte || SALON.adresse);
 
     const A = SALON.acompte;
-    const calculAcompte = prix => Math.max(A.minimum || 0, A.type === "fixe" ? A.valeur : Math.ceil(prix * A.valeur / 100));
+    const calculAcompte = prix => prix == null ? (A.minimum || A.valeur) : Math.max(A.minimum || 0, A.type === "fixe" ? A.valeur : Math.ceil(prix * A.valeur / 100));
     $("#politique").textContent =
         `Un acompte de ${A.type === "fixe" ? euros(A.valeur) : A.valeur + " %"} est demandé pour valider chaque rendez-vous. ` +
         `Il est déduit du prix final et remboursé en cas d'annulation plus de ${A.delaiAnnulation} h à l'avance. ${SALON.confirmation || ""}`;
 
     // Bandeau défilant
-    const mots = [...new Set(PRESTATIONS.filter(p => p.categorie !== "Extras").map(p => p.categorie)), "Sur rendez-vous", SALON.ville, "Martinique"];
-    $("#defile").innerHTML = [...mots, ...mots].map(m => `<span>${m}</span>`).join("");
+    $("#defile").innerHTML = Array(12).fill("<span>Catégories</span>").join("");
 
     // Horaires
     const ordre = [1, 2, 3, 4, 5, 6, 0];
@@ -60,27 +58,29 @@
     if (SALON.instagram) contacts.push(`<a href="${SALON.instagram}" target="_blank" rel="noopener">Instagram</a>`);
     $("#contacts").innerHTML = contacts.join("") || `<p>Coordonnées bientôt disponibles.</p>`;
 
-    /* ---------- Tarifs + filtres ---------- */
-    const categories = ["Tout", ...new Set(PRESTATIONS.map(p => p.categorie))];
-    const prixTexte = p => `${p.apartir ? "<small>à partir de</small>" : ""}${euros(p.prix)}`;
-
-    function afficherTarifs(cat) {
-        const liste = PRESTATIONS.filter(p => cat === "Tout" || p.categorie === cat);
-        $("#tarifs").innerHTML = liste.map((p, i) => `
-            <li class="tarif" data-id="${p.id}" style="animation-delay:${i * 50}ms" tabindex="0" title="Réserver cette prestation">
-                <div><h3>${p.nom}</h3><p>${p.detail}</p></div>
-                <span class="tarif-duree">${duree(p.duree)}</span>
-                <span class="tarif-prix">${prixTexte(p)}</span>
-            </li>`).join("");
-    }
-    $("#filtres").innerHTML = categories.map((c, i) =>
-        `<button type="button" class="filtre" role="tab" aria-selected="${i === 0}" data-cat="${c}">${c}</button>`).join("");
-    $("#filtres").addEventListener("click", e => {
-        const b = e.target.closest(".filtre"); if (!b) return;
-        $$(".filtre").forEach(f => f.setAttribute("aria-selected", f === b));
-        afficherTarifs(b.dataset.cat);
-    });
-    afficherTarifs("Tout");
+    /* ---------- Tarifs : une carte par style ---------- */
+    const prixTexte = p => p.prix == null ? "Sur demande" : euros(p.prix);
+    const categories = [...new Set(PRESTATIONS.map(p => p.categorie))];
+    const styles = typeof STYLES === "object" ? STYLES : {};
+    $("#tarifs").innerHTML = categories.map((c, i) => `
+        <article class="carte-style revele">
+            <figure>
+                ${styles[c]?.photo ? `<img src="${styles[c].photo}" alt="${c}" loading="lazy">` : ""}
+                <figcaption>${c}<span class="rond-fleche">↘</span></figcaption>
+            </figure>
+            <div class="carte-prix">
+                ${styles[c]?.texte ? `<p>${styles[c].texte}</p>` : ""}
+                <ul>${PRESTATIONS.filter(p => p.categorie === c).map(p => `
+                    <li class="tarif" data-id="${p.id}" tabindex="0" title="Réserver ${p.nom}">
+                        <span class="tarif-taille">${p.taille || p.nom}</span>
+                        <span class="tarif-prix${p.prix == null ? " demande" : ""}">${prixTexte(p)}</span>
+                    </li>`).join("")}
+                </ul>
+            </div>
+        </article>`).join("") + (SALON.instagram ? `
+        <a class="carte-style carte-insta revele" href="${SALON.instagram}" target="_blank" rel="noopener">
+            <figure><img src="img/nattes-collees.jpg" alt="Nattes collées" loading="lazy"><figcaption>Toutes mes réalisations<span class="rond-fleche">↗</span></figcaption></figure>
+        </a>` : "");
 
     // Cliquer sur une prestation → réservation directe
     const reserverDepuisTarif = e => {
@@ -101,8 +101,8 @@
     $("#choix-presta").innerHTML = PRESTATIONS.map(p => `
         <button type="button" class="carte" data-id="${p.id}">
             <span class="carte-cat">${p.categorie}</span>
-            <strong>${p.nom}</strong>
-            <span class="carte-bas"><span>${duree(p.duree)}</span><span>${p.apartir ? "dès " : ""}${euros(p.prix)}</span></span>
+            <strong>${p.taille || p.nom}</strong>
+            <span class="carte-bas"><span>${duree(p.duree)}</span><span>${prixTexte(p)}</span></span>
         </button>`).join("");
     $("#choix-presta").addEventListener("click", e => {
         const c = e.target.closest(".carte"); if (!c) return;
@@ -196,11 +196,11 @@
             ["Heure", `${versHeure(etat.heure)} (≈ ${duree(p.duree)})`],
             ["Nom", `${form.prenom.value.trim()} ${form.nom.value.trim()}`],
             ["Téléphone", form.tel.value.trim()],
-            ["Prix", (p.apartir ? "à partir de " : "") + euros(p.prix)],
+            ["Prix", p.prix == null ? "Sur demande (confirmé par message)" : euros(p.prix)],
         ];
         $("#recap").innerHTML = lignes.map(([a, b]) => `<div><dt>${a}</dt><dd>${echappe(b)}</dd></div>`).join("");
         $("#acompte-montant").textContent = euros(acompte);
-        $("#acompte-reste").textContent = `Reste ${p.apartir ? "environ " : ""}${euros(p.prix - acompte)} à régler au salon`;
+        $("#acompte-reste").textContent = p.prix == null ? "Déduit du prix final, confirmé par message" : `Reste ${euros(p.prix - acompte)} à régler sur place`;
 
         const lien = A.paypalMe ? `${A.paypalMe.replace(/\/$/, "")}/${acompte}EUR` : A.lienPaiement;
         const btn = $("#btn-payer");

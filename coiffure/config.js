@@ -6,9 +6,10 @@
 
 const SALON = {
     nom: "Avenue des Braids",                 // nom du salon
+    prenom: "Chloé",                          // prénom affiché dans « Je m'appelle … »
     logo: "AVENUE",                           // mot affiché en grand (logo)
     signature: "chloe_avenue_braider",        // petite ligne sous le logo
-    slogan: "Braids · Twists · Nattes collées",
+    slogan: "Knotless braid · Boho braid",
     ville: "Schœlcher",
     adresse: "Schœlcher, Martinique (adresse exacte envoyée à la confirmation)",
     adresseCarte: "Schœlcher, Martinique",   // ce que Google Maps cherche
@@ -34,7 +35,7 @@ const SALON = {
     acompte: {
         type: "pourcentage",
         valeur: 30,
-        minimum: 10,                          // acompte minimum en €
+        minimum: 30,                          // acompte minimum en € (aussi pour les prix « sur demande »)
         paypalMe: "",
         lienPaiement: "",
         delaiAnnulation: 48,                  // heures : annulation gratuite avant ce délai
@@ -58,17 +59,23 @@ const SALON = {
 };
 
 /*  PRESTATIONS
-    - categorie : sert à regrouper les prestations
-    - duree : en minutes (sert à calculer les créneaux)
-    - prix : en euros. Mets "apartir: true" pour afficher « à partir de ». */
+    - categorie : regroupe les tailles d'un même style (une carte par style)
+    - taille : Large, Medium, Small…
+    - duree : en minutes (sert à calculer les créneaux) — durées à ajuster
+    - prix : en euros, ou null pour « Sur demande » */
 const PRESTATIONS = [
-    { id: "knotless-medium",  categorie: "Braids",         nom: "Knotless braids — Medium", detail: "Tresses sans nœud, taille moyenne",        duree: 300, prix: 120, apartir: true },
-    { id: "knotless-small",   categorie: "Braids",         nom: "Knotless braids — Small",  detail: "Tresses sans nœud, fines",                 duree: 420, prix: 160, apartir: true },
-    { id: "boho-medium",      categorie: "Braids",         nom: "Boho braid — Medium",      detail: "Tresses avec boucles libres",              duree: 360, prix: 140, apartir: true },
-    { id: "fulani",           categorie: "Braids",         nom: "Fulani / tresses ponytail",detail: "Nattes collées sur le devant + tresses",   duree: 300, prix: 120, apartir: true },
-    { id: "marley-medium",    categorie: "Twists",         nom: "Marley braid — Medium",    detail: "Twists volumineuses, finition bouclée",    duree: 300, prix: 120, apartir: true },
-    { id: "twists-passion",   categorie: "Twists",         nom: "Passion twists",           detail: "Twists légères et ondulées",               duree: 300, prix: 120, apartir: true },
-    { id: "nattes-collees",   categorie: "Nattes collées", nom: "Nattes collées",           detail: "Cornrows, motif au choix",                 duree: 150, prix: 60,  apartir: true },
-    { id: "stitch",           categorie: "Nattes collées", nom: "Stitch braids",            detail: "Nattes collées à effet « points »",        duree: 180, prix: 75,  apartir: true },
-    { id: "depose",           categorie: "Extras",         nom: "Défaire des tresses",      detail: "Retrait + démêlage",                       duree: 60,  prix: 25,  apartir: true },
+    { id: "knotless-large",  categorie: "Knotless braid", taille: "Large",  duree: 240, prix: 105 },
+    { id: "knotless-medium", categorie: "Knotless braid", taille: "Medium", duree: 360, prix: 130 },
+    { id: "knotless-small",  categorie: "Knotless braid", taille: "Small",  duree: 480, prix: null },
+    { id: "boho-large",      categorie: "Boho braid",     taille: "Large",  duree: 270, prix: 115 },
+    { id: "boho-medium",     categorie: "Boho braid",     taille: "Medium", duree: 390, prix: 150 },
+    { id: "boho-small",      categorie: "Boho braid",     taille: "Small",  duree: 480, prix: null },
 ];
+/*  STYLES : une carte photo par style (même nom que « categorie » ci-dessus) */
+const STYLES = {
+    "Knotless braid": { photo: "img/tresses-ponytail.jpg", texte: "Tresses sans nœud, légères et naturelles à la racine." },
+    "Boho braid":     { photo: "img/boho-braid.jpg",       texte: "Tresses avec mèches bouclées libres, effet bohème." },
+};
+
+// le nom complet affiché partout : « Knotless braid — Medium »
+PRESTATIONS.forEach(p => p.nom = p.taille ? `${p.categorie} — ${p.taille}` : p.categorie);

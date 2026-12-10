@@ -4,23 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Avenue des Braids — Tresses à Schœlcher</title>
-    <meta name="claude:search" content="Site d'une tresseuse à Schœlcher en Martinique : braids, twists et nattes collées. On consulte les styles et les tarifs, on voit des réalisations, puis on prend rendez-vous en quatre étapes avec un acompte à régler. Style noir et beige crème avec un grand logo en lettres larges.">
-    <meta name="description" content="Coupe, couleur, coiffage et soins. Réservez votre rendez-vous en ligne en quelques clics.">
+    <meta name="claude:search" content="Site d'une tresseuse à Schœlcher en Martinique : knotless braids et boho braids en tailles Large, Medium et Small. Grande photo d'ouverture avec titre en italique, présentation de la tresseuse sur fond marron, cartes photo par style avec les tarifs, puis prise de rendez-vous en quatre étapes avec acompte. Style éditorial marron chocolat et blanc.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Syncopate:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
-    <p class="annonce" data-annonce></p>
     <div class="curseur" id="curseur" aria-hidden="true"></div>
+    <p class="annonce" data-annonce></p>
 
     <header class="nav" id="nav">
         <a href="#accueil" class="nav-logo" data-logo></a>
         <nav class="nav-liens" id="nav-liens">
-            <a href="#prestations">Prestations</a>
-            <a href="#galerie">Galerie</a>
-            <a href="#salon">Le salon</a>
+            <a href="#moi">À propos</a>
+            <a href="#styles">Styles &amp; tarifs</a>
             <a href="#infos">Infos</a>
         </nav>
         <a href="#reserver" class="btn btn-clair btn-petit">Réserver</a>
@@ -28,81 +26,51 @@
     </header>
 
     <main>
-        <!-- ============ ACCUEIL ============ -->
+        <!-- ============ ACCUEIL : grande photo ============ -->
         <section class="hero" id="accueil">
+            <div class="hero-photos" aria-hidden="true">
+                <img src="img/boho-braid.jpg" alt="">
+                <img src="img/tresses-ponytail.jpg" alt="">
+                <img src="img/marley-braid.jpg" alt="">
+            </div>
             <div class="hero-texte">
-                <p class="hero-eyebrow revele"><span data-slogan></span></p>
                 <h1 class="hero-titre">
-                    <span class="ligne"><span data-logo></span></span>
-                    <span class="ligne sous"><span>des braids</span></span>
+                    <span class="ligne"><span>Des tresses <em>faites</em></span></span>
+                    <span class="ligne"><span>avec patience, <em>pensées</em></span></span>
+                    <span class="ligne"><span>pour vous.</span></span>
                 </h1>
-                <p class="hero-signature revele" data-signature></p>
-                <p class="hero-lead revele">Tresses, twists et nattes collées à <span data-ville></span>, Martinique. Choisissez votre coiffure et votre créneau en ligne, l'acompte valide votre place.</p>
-                <div class="hero-actions revele">
-                    <a href="#reserver" class="btn btn-clair">Prendre rendez-vous <span class="fleche">→</span></a>
-                    <a href="#prestations" class="btn btn-ligne">Voir les tarifs</a>
-                </div>
+                <a href="#reserver" class="cta revele"><span class="cta-fleche">→</span>Prendre rendez-vous</a>
             </div>
-            <div class="hero-visuel" aria-hidden="true">
-                <svg class="anneau" viewBox="0 0 200 200">
-                    <defs><path id="cercle" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
-                    <text><textPath href="#cercle" id="anneau-texte" textLength="550" lengthAdjust="spacing"></textPath></text>
-                </svg>
-                <div class="hero-photo"><img src="img/nattes-collees.jpg" alt=""></div>
-            </div>
-            <div class="hero-scroll" aria-hidden="true"><span></span></div>
         </section>
 
+        <!-- ============ À PROPOS ============ -->
+        <section class="moi" id="moi">
+            <div class="moi-texte">
+                <p class="moi-intro revele"><em>Bienvenue chez</em> <span data-nom></span></p>
+                <h2 class="moi-nom revele"><small>Je m'appelle</small> <em data-prenom></em></h2>
+                <div class="moi-colonnes revele">
+                    <p>Ici, chaque tresse est faite à la main, sur rendez-vous, avec le temps qu'il faut. Raies nettes, tension douce, finitions soignées : je prends soin de vos cheveux autant que du résultat.</p>
+                    <p>Basée à <span data-ville></span>, je vous reçois pour des knotless et des boho braids, en Large, Medium ou Small. Réservez en ligne : l'acompte valide votre place, et pensez à confirmer la veille.</p>
+                </div>
+                <a href="#styles" class="btn btn-tan revele">Voir les styles</a>
+            </div>
+            <figure class="moi-photo revele"><img src="img/marley-braid.jpg" alt="Marley braid réalisée par Avenue des Braids" loading="lazy"></figure>
+        </section>
+
+        <!-- ============ CATÉGORIES ============ -->
         <div class="defile" aria-hidden="true">
             <div class="defile-piste" id="defile"></div>
         </div>
 
-        <!-- ============ PRESTATIONS ============ -->
-        <section class="section" id="prestations">
-            <div class="section-tete revele">
-                <p class="numero">01</p>
-                <h2>Prestations <em>&amp; tarifs</em></h2>
-            </div>
-            <p class="note-prix revele">Prix indicatifs : le tarif final dépend de la longueur et du volume.</p>
-            <div class="filtres revele" id="filtres" role="tablist"></div>
-            <ul class="tarifs" id="tarifs"></ul>
-        </section>
-
-        <!-- ============ GALERIE ============ -->
-        <section class="section section-noire" id="galerie">
-            <div class="section-tete revele">
-                <p class="numero">02</p>
-                <h2>Réalisations</h2>
-            </div>
-            <div class="galerie">
-                <figure class="photo revele grande"><img src="img/tresses-ponytail.jpg" alt="Tresses ponytail avec nattes collées en spirale" loading="lazy"><figcaption>Fulani ponytail</figcaption></figure>
-                <figure class="photo revele"><img src="img/boho-braid.jpg" alt="Boho braid version medium relevée en chignon" loading="lazy"><figcaption>Boho braid — Medium</figcaption></figure>
-                <figure class="photo revele"><img src="img/marley-braid.jpg" alt="Marley braid version medium" loading="lazy"><figcaption>Marley braid — Medium</figcaption></figure>
-                <figure class="photo revele large"><img src="img/nattes-collees.jpg" alt="Nattes collées en courbes" loading="lazy"><figcaption>Nattes collées</figcaption></figure>
-            </div>
-            <a class="lien lien-insta revele" id="lien-insta" target="_blank" rel="noopener">Plus de réalisations sur Instagram →</a>
-        </section>
-
-        <!-- ============ LE SALON ============ -->
-        <section class="section salon" id="salon">
-            <div class="section-tete revele">
-                <p class="numero">03</p>
-                <h2>Le <em>salon</em></h2>
-            </div>
-            <div class="salon-grille">
-                <p class="salon-texte revele">Des tresses nettes, des raies propres et des finitions soignées. Chaque coiffure se fait sur rendez-vous, avec le temps qu'il faut : on choisit ensemble le style, la taille et la longueur, puis on tresse.</p>
-                <div class="chiffres">
-                    <div class="chiffre revele"><strong data-compte="100" data-suffixe=" %">0</strong><span>sur rendez-vous</span></div>
-                    <div class="chiffre revele"><strong id="nb-styles">0</strong><span>styles au choix</span></div>
-                    <div class="chiffre revele"><strong>26–27</strong><span>planning ouvert</span></div>
-                </div>
-            </div>
+        <section class="styles" id="styles">
+            <div class="cartes" id="tarifs"></div>
+            <p class="note-prix">Small : prix sur demande, selon la longueur et le volume. Touchez une taille pour réserver.</p>
         </section>
 
         <!-- ============ RÉSERVATION ============ -->
         <section class="section section-noire" id="reserver">
             <div class="section-tete revele">
-                <p class="numero">04</p>
+                <p class="numero">03</p>
                 <h2>Prendre <em>rendez-vous</em></h2>
             </div>
 
@@ -184,7 +152,7 @@
         <!-- ============ INFOS ============ -->
         <section class="section" id="infos">
             <div class="section-tete revele">
-                <p class="numero">05</p>
+                <p class="numero">04</p>
                 <h2>Infos <em>pratiques</em></h2>
             </div>
             <div class="infos">
