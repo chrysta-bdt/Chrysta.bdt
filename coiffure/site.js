@@ -15,23 +15,33 @@
     const dateLongue = d => `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
 
     /* ---------- Textes issus de la configuration ---------- */
-    document.title = `${SALON.nom} — Salon de coiffure à ${SALON.ville} · Réservation en ligne`;
+    document.title = `${SALON.nom} — Tresses à ${SALON.ville} · Réservation en ligne`;
     $$("[data-nom]").forEach(e => e.textContent = SALON.nom);
+    $$("[data-logo]").forEach(e => e.textContent = SALON.logo || SALON.nom);
+    $$("[data-signature]").forEach(e => e.textContent = SALON.signature || "");
+    $$("[data-annonce]").forEach(e => { e.textContent = SALON.annonce || ""; e.hidden = !SALON.annonce; });
+    if (SALON.annonce) document.body.classList.add("avec-annonce");
+    const ann = $("#anneau-texte");
+    if (ann) ann.textContent = `${SALON.nom} · ${SALON.ville} · Martinique · `.toUpperCase();
+    const nbStyles = $("#nb-styles");
+    if (nbStyles) nbStyles.dataset.compte = PRESTATIONS.length;
+    const insta = $("#lien-insta");
+    if (insta) { if (SALON.instagram) insta.href = SALON.instagram; else insta.hidden = true; }
     $$("[data-slogan]").forEach(e => e.textContent = SALON.slogan);
     $$("[data-ville]").forEach(e => e.textContent = SALON.ville);
     $$("[data-adresse]").forEach(e => e.textContent = SALON.adresse);
     $$("[data-delai]").forEach(e => e.textContent = SALON.acompte.delaiAnnulation);
     $("#annee").textContent = new Date().getFullYear();
-    $("#lien-carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.adresse);
+    $("#lien-carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SALON.adresseCarte || SALON.adresse);
 
     const A = SALON.acompte;
     const calculAcompte = prix => Math.max(A.minimum || 0, A.type === "fixe" ? A.valeur : Math.ceil(prix * A.valeur / 100));
     $("#politique").textContent =
         `Un acompte de ${A.type === "fixe" ? euros(A.valeur) : A.valeur + " %"} est demandé pour valider chaque rendez-vous. ` +
-        `Il est déduit du prix final et remboursé en cas d'annulation plus de ${A.delaiAnnulation} h à l'avance.`;
+        `Il est déduit du prix final et remboursé en cas d'annulation plus de ${A.delaiAnnulation} h à l'avance. ${SALON.confirmation || ""}`;
 
     // Bandeau défilant
-    const mots = [...new Set(PRESTATIONS.map(p => p.categorie)), "Sur rendez-vous", SALON.ville];
+    const mots = [...new Set(PRESTATIONS.filter(p => p.categorie !== "Extras").map(p => p.categorie)), "Sur rendez-vous", SALON.ville, "Martinique"];
     $("#defile").innerHTML = [...mots, ...mots].map(m => `<span>${m}</span>`).join("");
 
     // Horaires
@@ -196,10 +206,10 @@
         const btn = $("#btn-payer");
         if (lien) {
             btn.href = lien; btn.hidden = false;
-            $("#acompte-texte").textContent = `Réglez l'acompte en ligne (indiquez la référence ${reference}), puis envoyez votre demande. Votre rendez-vous est confirmé dès réception.`;
+            $("#acompte-texte").textContent = `Réglez l'acompte en ligne (indiquez la référence ${reference}), puis envoyez votre demande. Votre rendez-vous est confirmé dès réception. ${SALON.confirmation || ""}`;
         } else {
             btn.hidden = true;
-            $("#acompte-texte").textContent = `Envoyez votre demande : le salon vérifie la disponibilité et vous transmet le lien de paiement de l'acompte. Votre rendez-vous est confirmé dès réception. Référence : ${reference}.`;
+            $("#acompte-texte").textContent = `Envoyez votre demande : le salon vérifie la disponibilité et vous transmet le lien de paiement de l'acompte. Votre rendez-vous est confirmé dès réception. ${SALON.confirmation || ""} Référence : ${reference}.`;
         }
 
         // Boutons d'envoi de la demande

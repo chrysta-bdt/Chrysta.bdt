@@ -5,17 +5,24 @@
    ========================================================= */
 
 const SALON = {
-    nom: "Maison Noire",                       // nom du salon
-    slogan: "Coiffure · Couleur · Soin",
-    ville: "Fort-de-France",
-    adresse: "12 rue de la République, 97200 Fort-de-France",
+    nom: "Avenue des Braids",                 // nom du salon
+    logo: "AVENUE",                           // mot affiché en grand (logo)
+    signature: "chloe_avenue_braider",        // petite ligne sous le logo
+    slogan: "Braids · Twists · Nattes collées",
+    ville: "Schœlcher",
+    adresse: "Schœlcher, Martinique (adresse exacte envoyée à la confirmation)",
+    adresseCarte: "Schœlcher, Martinique",   // ce que Google Maps cherche
+    annonce: "Planning 2026-2027 ouvert",     // bandeau d'info en haut du site
 
     // Coordonnées : les demandes de rendez-vous arrivent ici.
     // Laisse "" pour masquer une option.
     whatsapp: "",                             // ex : "596696123456" (indicatif sans le +, sans espaces)
-    email: "",                                // ex : "contact@monsalon.fr"
+    email: "chloeavenue@gmail.com",
     telephone: "",                            // ex : "0696 12 34 56"
-    instagram: "",                            // ex : "https://instagram.com/monsalon"
+    instagram: "https://instagram.com/chloe_avenue_braided",
+
+    // Règle affichée partout (infos, récap)
+    confirmation: "Confirmation la veille obligatoire.",
 
     /* ---------- ACOMPTE ----------
        type : "pourcentage" (ex : 30 % du prix) ou "fixe" (ex : 20 €)
@@ -38,16 +45,16 @@ const SALON = {
        0 = dimanche, 1 = lundi … 6 = samedi */
     horaires: {
         0: null,
-        1: null,
-        2: ["09:00", "18:00"],
-        3: ["09:00", "18:00"],
-        4: ["09:00", "19:00"],
-        5: ["09:00", "19:00"],
-        6: ["08:30", "16:00"],
+        1: ["08:00", "18:00"],
+        2: ["08:00", "18:00"],
+        3: ["08:00", "18:00"],
+        4: ["08:00", "18:00"],
+        5: ["08:00", "18:00"],
+        6: ["08:00", "16:00"],
     },
-    pasCreneau: 30,                           // minutes entre deux créneaux proposés
-    joursReservables: 30,                     // on peut réserver jusqu'à X jours à l'avance
-    delaiMinimumHeures: 12,                   // pas de réservation moins de X heures avant
+    pasCreneau: 60,                           // minutes entre deux créneaux proposés
+    joursReservables: 60,                     // on peut réserver jusqu'à X jours à l'avance
+    delaiMinimumHeures: 24,                   // pas de réservation moins de X heures avant
 };
 
 /*  PRESTATIONS
@@ -55,14 +62,13 @@ const SALON = {
     - duree : en minutes (sert à calculer les créneaux)
     - prix : en euros. Mets "apartir: true" pour afficher « à partir de ». */
 const PRESTATIONS = [
-    { id: "coupe-femme",   categorie: "Coupe",     nom: "Coupe femme",              detail: "Shampoing, coupe, brushing",         duree: 60,  prix: 45 },
-    { id: "coupe-homme",   categorie: "Coupe",     nom: "Coupe homme",              detail: "Shampoing, coupe, coiffage",         duree: 30,  prix: 25 },
-    { id: "coupe-enfant",  categorie: "Coupe",     nom: "Coupe enfant (-12 ans)",   detail: "Coupe et coiffage",                  duree: 30,  prix: 18 },
-    { id: "brushing",      categorie: "Coiffage",  nom: "Brushing",                 detail: "Cheveux courts à longs",             duree: 45,  prix: 30, apartir: true },
-    { id: "chignon",       categorie: "Coiffage",  nom: "Chignon / coiffure événement", detail: "Mariage, soirée, cérémonie",     duree: 90,  prix: 65, apartir: true },
-    { id: "tresses",       categorie: "Coiffage",  nom: "Tresses / nattes",         detail: "Selon longueur et modèle",           duree: 180, prix: 80, apartir: true },
-    { id: "couleur",       categorie: "Couleur",   nom: "Couleur racines",          detail: "Couleur + brushing",                 duree: 90,  prix: 60 },
-    { id: "balayage",      categorie: "Couleur",   nom: "Balayage / ombré",         detail: "Éclaircissement, patine, brushing",  duree: 180, prix: 120, apartir: true },
-    { id: "soin",          categorie: "Soin",      nom: "Soin profond",             detail: "Diagnostic, masque, massage crânien",duree: 45,  prix: 35 },
-    { id: "lissage",       categorie: "Soin",      nom: "Lissage brésilien",        detail: "Lissage durable, brushing",          duree: 180, prix: 150, apartir: true },
+    { id: "knotless-medium",  categorie: "Braids",         nom: "Knotless braids — Medium", detail: "Tresses sans nœud, taille moyenne",        duree: 300, prix: 120, apartir: true },
+    { id: "knotless-small",   categorie: "Braids",         nom: "Knotless braids — Small",  detail: "Tresses sans nœud, fines",                 duree: 420, prix: 160, apartir: true },
+    { id: "boho-medium",      categorie: "Braids",         nom: "Boho braid — Medium",      detail: "Tresses avec boucles libres",              duree: 360, prix: 140, apartir: true },
+    { id: "fulani",           categorie: "Braids",         nom: "Fulani / tresses ponytail",detail: "Nattes collées sur le devant + tresses",   duree: 300, prix: 120, apartir: true },
+    { id: "marley-medium",    categorie: "Twists",         nom: "Marley braid — Medium",    detail: "Twists volumineuses, finition bouclée",    duree: 300, prix: 120, apartir: true },
+    { id: "twists-passion",   categorie: "Twists",         nom: "Passion twists",           detail: "Twists légères et ondulées",               duree: 300, prix: 120, apartir: true },
+    { id: "nattes-collees",   categorie: "Nattes collées", nom: "Nattes collées",           detail: "Cornrows, motif au choix",                 duree: 150, prix: 60,  apartir: true },
+    { id: "stitch",           categorie: "Nattes collées", nom: "Stitch braids",            detail: "Nattes collées à effet « points »",        duree: 180, prix: 75,  apartir: true },
+    { id: "depose",           categorie: "Extras",         nom: "Défaire des tresses",      detail: "Retrait + démêlage",                       duree: 60,  prix: 25,  apartir: true },
 ];

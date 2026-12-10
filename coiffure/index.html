@@ -3,19 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Salon de coiffure — Prise de rendez-vous en ligne</title>
-    <meta name="claude:search" content="Maquette de site web pour un salon de coiffure, en noir et blanc. On y consulte les prestations et les tarifs, puis on prend rendez-vous en quatre étapes : prestation, jour et heure, coordonnées, puis acompte à régler. Site vitrine avec réservation en ligne, galerie en attente de photos et infos pratiques.">
+    <title>Avenue des Braids — Tresses à Schœlcher</title>
+    <meta name="claude:search" content="Site d'une tresseuse à Schœlcher en Martinique : braids, twists et nattes collées. On consulte les styles et les tarifs, on voit des réalisations, puis on prend rendez-vous en quatre étapes avec un acompte à régler. Style noir et beige crème avec un grand logo en lettres larges.">
     <meta name="description" content="Coupe, couleur, coiffage et soins. Réservez votre rendez-vous en ligne en quelques clics.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
+    <p class="annonce" data-annonce></p>
     <div class="curseur" id="curseur" aria-hidden="true"></div>
 
     <header class="nav" id="nav">
-        <a href="#accueil" class="nav-logo" data-nom></a>
+        <a href="#accueil" class="nav-logo" data-logo></a>
         <nav class="nav-liens" id="nav-liens">
             <a href="#prestations">Prestations</a>
             <a href="#galerie">Galerie</a>
@@ -29,18 +30,25 @@
     <main>
         <!-- ============ ACCUEIL ============ -->
         <section class="hero" id="accueil">
-            <p class="hero-eyebrow revele"><span data-slogan></span> · <span data-ville></span></p>
-            <h1 class="hero-titre">
-                <span class="ligne"><span>L'art du</span></span>
-                <span class="ligne"><span><em>cheveu</em>, en</span></span>
-                <span class="ligne"><span>noir &amp; blanc.</span></span>
-            </h1>
-            <div class="hero-bas revele">
-                <p>Coupe, couleur, coiffage, soin. Choisissez votre prestation et votre créneau, on s'occupe du reste.</p>
-                <div class="hero-actions">
+            <div class="hero-texte">
+                <p class="hero-eyebrow revele"><span data-slogan></span></p>
+                <h1 class="hero-titre">
+                    <span class="ligne"><span data-logo></span></span>
+                    <span class="ligne sous"><span>des braids</span></span>
+                </h1>
+                <p class="hero-signature revele" data-signature></p>
+                <p class="hero-lead revele">Tresses, twists et nattes collées à <span data-ville></span>, Martinique. Choisissez votre coiffure et votre créneau en ligne, l'acompte valide votre place.</p>
+                <div class="hero-actions revele">
                     <a href="#reserver" class="btn btn-clair">Prendre rendez-vous <span class="fleche">→</span></a>
                     <a href="#prestations" class="btn btn-ligne">Voir les tarifs</a>
                 </div>
+            </div>
+            <div class="hero-visuel" aria-hidden="true">
+                <svg class="anneau" viewBox="0 0 200 200">
+                    <defs><path id="cercle" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+                    <text><textPath href="#cercle" id="anneau-texte" textLength="550" lengthAdjust="spacing"></textPath></text>
+                </svg>
+                <div class="hero-photo"><img src="img/nattes-collees.jpg" alt=""></div>
             </div>
             <div class="hero-scroll" aria-hidden="true"><span></span></div>
         </section>
@@ -55,6 +63,7 @@
                 <p class="numero">01</p>
                 <h2>Prestations <em>&amp; tarifs</em></h2>
             </div>
+            <p class="note-prix revele">Prix indicatifs : le tarif final dépend de la longueur et du volume.</p>
             <div class="filtres revele" id="filtres" role="tablist"></div>
             <ul class="tarifs" id="tarifs"></ul>
         </section>
@@ -63,16 +72,15 @@
         <section class="section section-noire" id="galerie">
             <div class="section-tete revele">
                 <p class="numero">02</p>
-                <h2>Galerie <em>— bientôt</em></h2>
+                <h2>Réalisations</h2>
             </div>
             <div class="galerie">
-                <figure class="photo revele grande"><span>Photo à venir</span></figure>
-                <figure class="photo revele"><span>Photo à venir</span></figure>
-                <figure class="photo revele"><span>Photo à venir</span></figure>
-                <figure class="photo revele haute"><span>Photo à venir</span></figure>
-                <figure class="photo revele"><span>Photo à venir</span></figure>
-                <figure class="photo revele"><span>Photo à venir</span></figure>
+                <figure class="photo revele grande"><img src="img/tresses-ponytail.jpg" alt="Tresses ponytail avec nattes collées en spirale" loading="lazy"><figcaption>Fulani ponytail</figcaption></figure>
+                <figure class="photo revele"><img src="img/boho-braid.jpg" alt="Boho braid version medium relevée en chignon" loading="lazy"><figcaption>Boho braid — Medium</figcaption></figure>
+                <figure class="photo revele"><img src="img/marley-braid.jpg" alt="Marley braid version medium" loading="lazy"><figcaption>Marley braid — Medium</figcaption></figure>
+                <figure class="photo revele large"><img src="img/nattes-collees.jpg" alt="Nattes collées en courbes" loading="lazy"><figcaption>Nattes collées</figcaption></figure>
             </div>
+            <a class="lien lien-insta revele" id="lien-insta" target="_blank" rel="noopener">Plus de réalisations sur Instagram →</a>
         </section>
 
         <!-- ============ LE SALON ============ -->
@@ -82,11 +90,11 @@
                 <h2>Le <em>salon</em></h2>
             </div>
             <div class="salon-grille">
-                <p class="salon-texte revele">Un lieu simple, lumineux, pensé pour prendre le temps. Chaque rendez-vous commence par un diagnostic : on écoute, on conseille, puis on crée une coiffure qui vous ressemble.</p>
+                <p class="salon-texte revele">Des tresses nettes, des raies propres et des finitions soignées. Chaque coiffure se fait sur rendez-vous, avec le temps qu'il faut : on choisit ensemble le style, la taille et la longueur, puis on tresse.</p>
                 <div class="chiffres">
-                    <div class="chiffre revele"><strong data-compte="10">0</strong><span>ans d'expérience</span></div>
-                    <div class="chiffre revele"><strong data-compte="2500">0</strong><span>clientes et clients</span></div>
-                    <div class="chiffre revele"><strong data-compte="100" data-suffixe="%">0</strong><span>sur rendez-vous</span></div>
+                    <div class="chiffre revele"><strong data-compte="100" data-suffixe=" %">0</strong><span>sur rendez-vous</span></div>
+                    <div class="chiffre revele"><strong id="nb-styles">0</strong><span>styles au choix</span></div>
+                    <div class="chiffre revele"><strong>26–27</strong><span>planning ouvert</span></div>
                 </div>
             </div>
         </section>
@@ -166,7 +174,7 @@
                 <div class="merci" id="merci" hidden>
                     <p class="merci-icone">✓</p>
                     <h3>Demande envoyée</h3>
-                    <p>Merci ! Votre rendez-vous sera confirmé dès réception de l'acompte. Vous recevrez un message de confirmation.</p>
+                    <p>Merci ! Votre rendez-vous sera confirmé dès réception de l'acompte. Pensez à confirmer votre venue la veille du rendez-vous.</p>
                     <p class="merci-ref" id="merci-ref"></p>
                     <button type="button" class="btn btn-ligne" id="btn-nouveau">Nouveau rendez-vous</button>
                 </div>
@@ -202,7 +210,7 @@
     </main>
 
     <footer class="pied">
-        <p class="pied-nom" data-nom></p>
+        <p class="pied-nom" data-logo></p>
         <p>© <span id="annee"></span> · <span data-nom></span> · <a href="#reserver">Réserver</a></p>
     </footer>
 
